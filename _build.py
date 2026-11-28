@@ -97,7 +97,8 @@ os.makedirs(RUNS, exist_ok=True); os.makedirs(LOGS, exist_ok=True)
 def run_name(opt, lr_adam, lr_muon, seed, muon_on="qk,vo,ffn", steps=None):
     tag = "adam" if opt == "adam" else ("muon" if muon_on == "qk,vo,ffn" else "muon-" + muon_on.replace(",", "+"))
     lrs = f"a{lr_adam:g}" if opt == "adam" else f"a{lr_adam:g}_m{lr_muon:g}"
-    return f"{tag}_{lrs}_s{seed}" + (f"_{steps}steps" if steps else "")
+    size = "" if SIZE == "small" else f"_{SIZE}"     # keeps runs of different sizes apart when merged
+    return f"{tag}{size}_{lrs}_s{seed}" + (f"_{steps}steps" if steps else "")
 
 def job(opt, lr_adam, lr_muon, seed, muon_on="qk,vo,ffn", **over):
     j = dict(COMMON, opt=opt, lr_adam=lr_adam, lr_muon=lr_muon, seed=seed, muon_on=muon_on)
