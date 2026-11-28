@@ -63,7 +63,24 @@ def main(ckpt_root):
         evals[k] = {"fta": [last["groups"][str(g)]["fta"] for g in range(m + 1)],
                     "em": [last["groups"][str(g)]["em"] for g in range(m + 1)]}
 
+    # Exact answers per person (out of 6) for each model. Teacher-forced exact match is the same
+    # as the greedy answer being right, so these agree with what the page shows.
+    from muontail import answer_mask, build_qa
+    qa = build_qa(data, tok)
+    mask = answer_mask(qa)
+    scores = {}
+    with torch.no_grad():
+        for k, model in models.items():
+            ok = []
+            for i in range(0, len(qa["ids"]), 2048):
+                ids, mk = qa["ids"][i:i + 2048], mask[i:i + 2048]
+                pred = model(ids[:, :-1]).argmax(-1)
+                ok.append(((pred == ids[:, 1:]) | ~mk).all(1))
+            per_row = torch.cat(ok).long()
+            scores[k] = torch.zeros(len(data.people), dtype=torch.long).index_add_(0, qa["person"], per_row).tolist()
+
     payload = {
+        "scores": scores,
         "vocab": tok.itos, "pad": tok.pad, "bos": tok.bos, "eos": tok.eos,
         "attrs": ATTRS, "questions": [QUESTIONS[a] for a in ATTRS], "answer_prefix": "Answer :",
         "people": [[p["name"]] + [p[a] for a in ATTRS] for p in data.people],
