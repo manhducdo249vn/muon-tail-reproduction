@@ -91,3 +91,41 @@ ax.plot(x2, [m2[x] for x in x2], color=MUON, linewidth=2, marker="o", markersize
 ring(ax, best_m, m2[best_m], MUON)
 save(fig, "lr_sweep_muon")
 print("wrote", *sorted(p.name for p in OUT.glob("lr_sweep_*")))
+
+
+# Table: the same numbers, plus first-token accuracy (all QA pairs and the rarest group) at the
+# end of each seed-0 sweep run. The rule used only the loss; accuracy is shown for transparency.
+def final(run, name):
+    lines = open(ROOT / "results" / run / "runs" / name / "log.jsonl").read().splitlines()
+    r = json.loads(lines[-1])
+    return r["loss"], r["fta"], r["groups"]["12"]["fta"]
+
+rows = []  # (optimizer, lr, adam lr for other weights, sweep, loss, fta, rarest fta, chosen)
+for lr in sorted(adam):
+    run = "2026-11-28-run2" if lr in a2 else "2026-11-28-run1"
+    sweep = "1, 2" if (lr in a1 and lr in a2) else ("2" if lr in a2 else "1")
+    rows.append(("Adam", lr, None, sweep, *final(run, f"adam_a{lr:g}_s0"), lr == best_a))
+for lr in sorted(m2):
+    rows.append(("Muon", lr, 5e-4, "2", *final("2026-11-28-run2", f"muon_a0.0005_m{lr:g}_s0"), lr == best_m))
+for lr in sorted(m1):
+    rows.append(("Muon", lr, 1e-3, "1", *final("2026-11-28-run1", f"muon_a0.001_m{lr:g}_s0"), False))
+for r in rows:   # the table must agree with the figures
+    src = adam if r[0] == "Adam" else (m2 if r[2] == 5e-4 else m1)
+    assert abs(src[r[1]] - r[4]) < 1e-9
+
+md = ["| Optimizer | Learning rate | Adam rate, other weights | Sweep | Final answer loss | FTA, all | FTA, rarest group | Chosen |",
+      "| --- | ---: | ---: | :---: | ---: | ---: | ---: | :---: |"]
+tex = [r"\begin{tabular}{lrrcrrrc}", r"\toprule",
+       r"Optimizer & LR & Adam LR (other) & Sweep & Answer loss & FTA (all) & FTA (rarest) & Chosen \\", r"\midrule"]
+prev = None
+for opt, lr, other, sweep, loss, fta, rare, chosen in rows:
+    o = "" if other is None else f"{other:g}"
+    md.append(f"| {opt} | {lr:g} | {o or '–'} | {sweep} | {loss:.3f} | {fta:.3f} | {rare:.3f} | {'yes' if chosen else ''} |")
+    if prev and prev != opt:
+        tex.append(r"\midrule")
+    tex.append(f"{opt} & {lr:g} & {o or '--'} & {sweep} & {loss:.3f} & {fta:.3f} & {rare:.3f} & {'yes' if chosen else ''} \\\\")
+    prev = opt
+tex += [r"\bottomrule", r"\end{tabular}"]
+(OUT / "lr_sweep_table.md").write_text("\n".join(md) + "\n")
+(OUT / "lr_sweep_table.tex").write_text("% needs \\usepackage{booktabs}\n" + "\n".join(tex) + "\n")
+print("wrote lr_sweep_table.md lr_sweep_table.tex")
