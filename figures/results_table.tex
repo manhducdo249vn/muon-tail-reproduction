@@ -1,11 +1,17 @@
 % needs \usepackage{booktabs}
+\begin{table}[t]
+\centering
+\small
 \begin{tabular}{lrrr|r}
 \toprule
 Configuration & Step 2,000 & Step 5,000 & Step 10,000 & Paper, step 10,000 \\
 \midrule
-Muon & 0.075 $\pm$ 0.004 & 0.174 $\pm$ 0.006 & 0.675 $\pm$ 0.007 & 0.976 $\pm$ 0.006 \\
-Muon on VO + FFN only & 0.080 $\pm$ 0.001 & 0.199 $\pm$ 0.003 & 0.707 $\pm$ 0.009 & 0.954 $\pm$ 0.021 \\
+Muon on VO + FFN only & \textbf{0.080 $\pm$ 0.001} & \textbf{0.199 $\pm$ 0.003} & \textbf{0.707 $\pm$ 0.009} & 0.954 $\pm$ 0.021 \\
+Muon & 0.075 $\pm$ 0.004 & 0.174 $\pm$ 0.006 & 0.675 $\pm$ 0.007 & \textbf{0.976 $\pm$ 0.006} \\
 Adam & 0.046 $\pm$ 0.002 & 0.104 $\pm$ 0.007 & 0.522 $\pm$ 0.019 & 0.264 $\pm$ 0.048 \\
 Muon on QK only & 0.045 $\pm$ 0.002 & 0.091 $\pm$ 0.012 & 0.474 $\pm$ 0.017 & 0.286 $\pm$ 0.039 \\
 \bottomrule
 \end{tabular}
+\caption{First-token accuracy on the rarest frequency group (group 12: 2,048 people, each seen once per epoch), mean $\pm$ standard deviation over 3 seeds. Small model (3.15M non-embedding parameters), 4,096 people, batch 64; Adam learning rate 5e-4, Muon 0.002, chosen by final answer loss. ''Muon on VO + FFN only'' and ''Muon on QK only'' use Muon for those weight matrices and Adam for all others. Rows are sorted by accuracy at step 10,000; the highest value in each column is in bold. The last column is from Wang et al. (2026): group 15 of $2^{15}$ people, 160M model. Its values are not directly comparable with ours, but the grouping is: Muon on VO + FFN performs like full Muon, and Muon on QK performs like Adam. At step 10,000, every Muon seed is above every Adam seed.}
+\label{tab:rarest-group}
+\end{table}
