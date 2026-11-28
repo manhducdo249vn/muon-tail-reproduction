@@ -193,7 +193,7 @@ run_all([job("muon", BEST_ADAM, lr, 0) for lr in MUON_LRS])
 muon_res = {lr: summary(run_name("muon", BEST_ADAM, lr, 0))["final"]["loss"] for lr in MUON_LRS}
 BEST_MUON = min(muon_res, key=muon_res.get)
 print("final answer loss:", {f"{k:g}": round(v, 4) for k, v in muon_res.items()}, "-> best Muon lr", BEST_MUON)
-if BEST_ADAM == min(ADAM_LRS) or BEST_MUON == min(MUON_LRS):
+if (len(ADAM_LRS) > 1 and BEST_ADAM == min(ADAM_LRS)) or (len(MUON_LRS) > 1 and BEST_MUON == min(MUON_LRS)):
     print("NOTE: a best rate is the smallest one tried; the optimum may be lower still -- extend the grid down.")
 json.dump({"adam": {str(k): v for k, v in adam_res.items()}, "muon": {str(k): v for k, v in muon_res.items()},
            "best_adam": BEST_ADAM, "best_muon": BEST_MUON}, open(f"{LOGS}/lr_sweep.json", "w"), indent=1)
