@@ -31,17 +31,20 @@ ROWS = [  # (setting, paper, ours)
     ("Loss", NR, "answer tokens only"),
     ("Training steps", "10,000", "10,000"),
     ("Batch size", NR, "64 (about 3.7 epochs by step 10,000)"),
-    ("Learning rates", NR + " for this task", "Adam 5e-4, Muon 0.002 (lowest answer loss)"),
+    ("Learning rates", NR + " for this task; FineWeb runs: grid search from 2e-4 to 1e-1*",
+     "Adam 5e-4, Muon 0.002 (lowest answer loss), fixed for the ablation"),
     ("Schedule", NR, "warmup 200 steps, constant, linear decay over the last 20%"),
-    ("Adam", "betas (0.8, 0.95), no weight decay", "same"),
-    ("Muon", "momentum 0.95, no Nesterov, no weight decay", "same; 5 Newton-Schulz steps in fp32"),
+    ("Adam", "betas (0.8, 0.95), no weight decay*", "same"),
+    ("Muon", "momentum 0.95, no Nesterov, no weight decay*", "same; 5 Newton-Schulz steps in fp32"),
     ("Metric", "first-token accuracy per group", "same; exact match also logged"),
     ("Seeds", NR + " for this task (10 for the spectral analysis, Fig. 2)", "3"),
+    ("Hardware", "8 A100 GPUs, 80 GB*", "2 T4 GPUs, 16 GB (Kaggle, free)"),
 ]
 HEADER = ("Setting", "Paper (Wang et al., 2026)", "Ours")
 CAPTION = (
     "Setup of the biography-QA experiment in Wang et al. (2026) and in our reproduction. "
-    "\"Same\" means we followed the paper; \"not reported\" means we did not find the value in the paper. "
+    "\"Same\" means we followed the paper; \"not reported\" means we did not find the value in the paper; "
+    "* marks settings the paper states for its FineWeb runs (Appendix B.1), which we assume also hold for this task. "
     "Our data has 8 times fewer people and is less skewed (4,096 : 1 instead of 32,768 : 1), and our model "
     "is about 35 times smaller. Because the paper does not report its batch size, we do not know how many "
     "times its model had seen each rare person by step 10,000, so accuracies at the same step are not "
