@@ -1,0 +1,21 @@
+[adam_a0.0005_s2] cuda | 3.15M non-emb params | 172,032 training rows/epoch | Muon on: nothing
+[adam_a0.0005_s2] step    500 ep  0 | train 1.0737 | answer loss 2.2784 | FTA all 0.056  group10 0.046  group12 (rarest) 0.029 | max logit 7.6 | 12s
+[adam_a0.0005_s2] step   1000 ep  0 | train 0.8259 | answer loss 2.1871 | FTA all 0.097  group10 0.093  group12 (rarest) 0.036 | max logit 7.7 | 24s
+[adam_a0.0005_s2] step   1500 ep  0 | train 0.7136 | answer loss 2.1248 | FTA all 0.133  group10 0.154  group12 (rarest) 0.043 | max logit 8.1 | 36s
+[adam_a0.0005_s2] step   2000 ep  0 | train 0.6457 | answer loss 2.0359 | FTA all 0.161  group10 0.205  group12 (rarest) 0.048 | max logit 8.1 | 47s
+[adam_a0.0005_s2] step   2500 ep  0 | train 0.5906 | answer loss 1.9711 | FTA all 0.188  group10 0.276  group12 (rarest) 0.055 | max logit 8.0 | 59s
+[adam_a0.0005_s2] step   3000 ep  1 | train 0.4918 | answer loss 1.8984 | FTA all 0.231  group10 0.382  group12 (rarest) 0.071 | max logit 7.7 | 70s
+[adam_a0.0005_s2] step   3500 ep  1 | train 0.4923 | answer loss 1.8100 | FTA all 0.261  group10 0.477  group12 (rarest) 0.082 | max logit 7.7 | 83s
+[adam_a0.0005_s2] step   4000 ep  1 | train 0.4827 | answer loss 1.7371 | FTA all 0.294  group10 0.551  group12 (rarest) 0.101 | max logit 7.6 | 94s
+[adam_a0.0005_s2] step   4500 ep  1 | train 0.4442 | answer loss 1.6581 | FTA all 0.313  group10 0.616  group12 (rarest) 0.106 | max logit 7.5 | 106s
+[adam_a0.0005_s2] step   5000 ep  1 | train 0.4380 | answer loss 1.5898 | FTA all 0.333  group10 0.665  group12 (rarest) 0.109 | max logit 7.9 | 118s
+[adam_a0.0005_s2] step   5500 ep  2 | train 0.3338 | answer loss 1.5074 | FTA all 0.363  group10 0.741  group12 (rarest) 0.129 | max logit 7.5 | 130s
+[adam_a0.0005_s2] step   6000 ep  2 | train 0.3489 | answer loss 1.4245 | FTA all 0.407  group10 0.786  group12 (rarest) 0.175 | max logit 7.4 | 142s
+[adam_a0.0005_s2] step   6500 ep  2 | train 0.3443 | answer loss 1.3738 | FTA all 0.430  group10 0.816  group12 (rarest) 0.190 | max logit 7.4 | 154s
+[adam_a0.0005_s2] step   7000 ep  2 | train 0.3291 | answer loss 1.3104 | FTA all 0.447  group10 0.842  group12 (rarest) 0.194 | max logit 7.3 | 166s
+[adam_a0.0005_s2] step   7500 ep  2 | train 0.3339 | answer loss 1.2442 | FTA all 0.464  group10 0.861  group12 (rarest) 0.203 | max logit 7.3 | 178s
+[adam_a0.0005_s2] step   8000 ep  2 | train 0.3443 | answer loss 1.1910 | FTA all 0.485  group10 0.881  group12 (rarest) 0.222 | max logit 7.3 | 190s
+[adam_a0.0005_s2] step   8500 ep  3 | train 0.2273 | answer loss 1.0556 | FTA all 0.553  group10 0.929  group12 (rarest) 0.293 | max logit 7.2 | 202s
+[adam_a0.0005_s2] step   9000 ep  3 | train 0.2175 | answer loss 0.9155 | FTA all 0.619  group10 0.968  group12 (rarest) 0.375 | max logit 7.2 | 214s
+[adam_a0.0005_s2] step   9500 ep  3 | train 0.1970 | answer loss 0.7759 | FTA all 0.696  group10 0.984  group12 (rarest) 0.471 | max logit 7.2 | 226s
+[adam_a0.0005_s2] step  10000 ep  3 | train 0.1871 | answer loss 0.6990 | FTA all 0.736  group10 0.994  group12 (rarest) 0.525 | max logit 7.1 | 238s

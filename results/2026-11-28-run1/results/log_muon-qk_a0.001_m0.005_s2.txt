@@ -1,0 +1,21 @@
+[muon-qk_a0.001_m0.005_s2] cuda | 3.15M non-emb params | 172,032 training rows/epoch | Muon on: ['qk']
+[muon-qk_a0.001_m0.005_s2] step    500 ep  0 | train 1.0413 | answer loss 2.3002 | FTA all 0.051  group10 0.041  group12 (rarest) 0.026 | max logit 7.4 | 13s
+[muon-qk_a0.001_m0.005_s2] step   1000 ep  0 | train 0.8223 | answer loss 2.2279 | FTA all 0.089  group10 0.076  group12 (rarest) 0.030 | max logit 7.5 | 25s
+[muon-qk_a0.001_m0.005_s2] step   1500 ep  0 | train 0.7204 | answer loss 2.1458 | FTA all 0.123  group10 0.132  group12 (rarest) 0.039 | max logit 7.8 | 38s
+[muon-qk_a0.001_m0.005_s2] step   2000 ep  0 | train 0.6459 | answer loss 2.0576 | FTA all 0.148  group10 0.188  group12 (rarest) 0.039 | max logit 7.4 | 50s
+[muon-qk_a0.001_m0.005_s2] step   2500 ep  0 | train 0.5905 | answer loss 2.0077 | FTA all 0.171  group10 0.222  group12 (rarest) 0.048 | max logit 7.2 | 63s
+[muon-qk_a0.001_m0.005_s2] step   3000 ep  1 | train 0.5055 | answer loss 1.9374 | FTA all 0.210  group10 0.331  group12 (rarest) 0.061 | max logit 7.4 | 76s
+[muon-qk_a0.001_m0.005_s2] step   3500 ep  1 | train 0.5060 | answer loss 1.8550 | FTA all 0.234  group10 0.407  group12 (rarest) 0.065 | max logit 7.7 | 87s
+[muon-qk_a0.001_m0.005_s2] step   4000 ep  1 | train 0.4994 | answer loss 1.7945 | FTA all 0.255  group10 0.468  group12 (rarest) 0.078 | max logit 7.4 | 98s
+[muon-qk_a0.001_m0.005_s2] step   4500 ep  1 | train 0.4547 | answer loss 1.7284 | FTA all 0.270  group10 0.533  group12 (rarest) 0.077 | max logit 7.2 | 109s
+[muon-qk_a0.001_m0.005_s2] step   5000 ep  1 | train 0.4511 | answer loss 1.6766 | FTA all 0.285  group10 0.587  group12 (rarest) 0.081 | max logit 7.4 | 121s
+[muon-qk_a0.001_m0.005_s2] step   5500 ep  2 | train 0.3590 | answer loss 1.6272 | FTA all 0.310  group10 0.646  group12 (rarest) 0.097 | max logit 7.4 | 132s
+[muon-qk_a0.001_m0.005_s2] step   6000 ep  2 | train 0.3812 | answer loss 1.5594 | FTA all 0.342  group10 0.679  group12 (rarest) 0.126 | max logit 7.4 | 144s
+[muon-qk_a0.001_m0.005_s2] step   6500 ep  2 | train 0.3802 | answer loss 1.5145 | FTA all 0.360  group10 0.732  group12 (rarest) 0.133 | max logit 7.5 | 156s
+[muon-qk_a0.001_m0.005_s2] step   7000 ep  2 | train 0.3569 | answer loss 1.4563 | FTA all 0.372  group10 0.753  group12 (rarest) 0.133 | max logit 7.3 | 169s
+[muon-qk_a0.001_m0.005_s2] step   7500 ep  2 | train 0.3637 | answer loss 1.4117 | FTA all 0.388  group10 0.797  group12 (rarest) 0.138 | max logit 7.3 | 180s
+[muon-qk_a0.001_m0.005_s2] step   8000 ep  2 | train 0.3820 | answer loss 1.3780 | FTA all 0.394  group10 0.798  group12 (rarest) 0.141 | max logit 7.2 | 192s
+[muon-qk_a0.001_m0.005_s2] step   8500 ep  3 | train 0.2756 | answer loss 1.2439 | FTA all 0.463  group10 0.867  group12 (rarest) 0.208 | max logit 7.3 | 204s
+[muon-qk_a0.001_m0.005_s2] step   9000 ep  3 | train 0.2588 | answer loss 1.0950 | FTA all 0.529  group10 0.930  group12 (rarest) 0.267 | max logit 7.2 | 215s
+[muon-qk_a0.001_m0.005_s2] step   9500 ep  3 | train 0.2366 | answer loss 0.9474 | FTA all 0.607  group10 0.975  group12 (rarest) 0.344 | max logit 7.1 | 226s
+[muon-qk_a0.001_m0.005_s2] step  10000 ep  3 | train 0.2194 | answer loss 0.8667 | FTA all 0.646  group10 0.989  group12 (rarest) 0.388 | max logit 7.1 | 237s

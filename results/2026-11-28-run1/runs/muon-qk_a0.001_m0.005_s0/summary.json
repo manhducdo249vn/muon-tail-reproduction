@@ -1,0 +1,158 @@
+{
+ "name": "muon-qk_a0.001_m0.005_s0",
+ "final": {
+  "step": 10000,
+  "epoch": 3,
+  "train_loss": 0.20695986163205587,
+  "elapsed_s": 244.2,
+  "loss": 0.831244922346539,
+  "fta": 0.6700846552848816,
+  "em": 0.6442057490348816,
+  "groups": {
+   "0": {
+    "fta": 1.0,
+    "em": 1.0,
+    "n_people": 1
+   },
+   "1": {
+    "fta": 1.0,
+    "em": 1.0,
+    "n_people": 1
+   },
+   "2": {
+    "fta": 1.0,
+    "em": 1.0,
+    "n_people": 2
+   },
+   "3": {
+    "fta": 1.0,
+    "em": 1.0,
+    "n_people": 4
+   },
+   "4": {
+    "fta": 1.0,
+    "em": 1.0,
+    "n_people": 8
+   },
+   "5": {
+    "fta": 1.0,
+    "em": 1.0,
+    "n_people": 16
+   },
+   "6": {
+    "fta": 1.0,
+    "em": 1.0,
+    "n_people": 32
+   },
+   "7": {
+    "fta": 1.0,
+    "em": 1.0,
+    "n_people": 64
+   },
+   "8": {
+    "fta": 1.0,
+    "em": 1.0,
+    "n_people": 128
+   },
+   "9": {
+    "fta": 1.0,
+    "em": 1.0,
+    "n_people": 256
+   },
+   "10": {
+    "fta": 0.9918619990348816,
+    "em": 0.9889323115348816,
+    "n_people": 512
+   },
+   "11": {
+    "fta": 0.8362630009651184,
+    "em": 0.8095703125,
+    "n_people": 1024
+   },
+   "12": {
+    "fta": 0.424072265625,
+    "em": 0.3863932192325592,
+    "n_people": 2048
+   }
+  },
+  "max_logit": [
+   5.89614200592041,
+   5.96495246887207,
+   5.921812534332275,
+   5.818675518035889
+  ],
+  "max_logit_per_head": [
+   [
+    5.614344596862793,
+    5.669760704040527,
+    5.6557722091674805,
+    5.89614200592041
+   ],
+   [
+    4.932353973388672,
+    5.221057891845703,
+    5.96495246887207,
+    5.109599590301514
+   ],
+   [
+    5.589101314544678,
+    5.531378269195557,
+    5.921812534332275,
+    5.041129112243652
+   ],
+   [
+    4.937858581542969,
+    5.456530570983887,
+    5.087050914764404,
+    5.818675518035889
+   ]
+  ]
+ },
+ "seconds": 244.2,
+ "config": {
+  "name": "muon-qk_a0.001_m0.005_s0",
+  "opt": "muon",
+  "muon_on": "qk",
+  "lr_adam": 0.001,
+  "lr_muon": 0.005,
+  "steps": 10000,
+  "batch": 64,
+  "warmup": 200,
+  "decay_frac": 0.2,
+  "size": "small",
+  "m": 12,
+  "data_seed": 0,
+  "seed": 0,
+  "eval_every": 500,
+  "ckpt_steps": "2000,5000,10000",
+  "out": "/kaggle/working/outputs/runs",
+  "amp": false,
+  "device": "",
+  "extra": {}
+ },
+ "model": {
+  "vocab": 2555,
+  "seq_len": 18,
+  "d": 256,
+  "n_layer": 4,
+  "n_head": 4,
+  "qk_norm": true
+ },
+ "device": "cuda",
+ "non_embedding_params": 3148544,
+ "total_params": 4461312,
+ "n_qa_unique": 24576,
+ "n_train_rows": 172032,
+ "vocab": 2555,
+ "muon_params": [
+  "blocks.0.attn.k.weight",
+  "blocks.0.attn.q.weight",
+  "blocks.1.attn.k.weight",
+  "blocks.1.attn.q.weight",
+  "blocks.2.attn.k.weight",
+  "blocks.2.attn.q.weight",
+  "blocks.3.attn.k.weight",
+  "blocks.3.attn.q.weight"
+ ],
+ "peak_mem_gib": 0.589
+}

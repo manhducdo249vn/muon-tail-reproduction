@@ -1,0 +1,38 @@
+{
+ "config": {
+  "name": "adam_a0.0005_s0_30000steps",
+  "opt": "adam",
+  "muon_on": "qk,vo,ffn",
+  "lr_adam": 0.0005,
+  "lr_muon": 0.0,
+  "steps": 30000,
+  "batch": 64,
+  "warmup": 200,
+  "decay_frac": 0.2,
+  "size": "small",
+  "m": 12,
+  "data_seed": 0,
+  "seed": 0,
+  "eval_every": 1000,
+  "ckpt_steps": "10000,30000",
+  "out": "/kaggle/working/outputs/runs",
+  "amp": false,
+  "device": "",
+  "extra": {}
+ },
+ "model": {
+  "vocab": 2555,
+  "seq_len": 18,
+  "d": 256,
+  "n_layer": 4,
+  "n_head": 4,
+  "qk_norm": true
+ },
+ "device": "cuda",
+ "non_embedding_params": 3148544,
+ "total_params": 4461312,
+ "n_qa_unique": 24576,
+ "n_train_rows": 172032,
+ "vocab": 2555,
+ "muon_params": []
+}
