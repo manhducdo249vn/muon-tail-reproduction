@@ -43,10 +43,13 @@ the VO and FFN weights, not QK.
 
 1. Preflight and self-test (checks Muon against an exact SVD, the data construction, and that both optimizers can memorise a batch).
 2. **Smoke test**: 300 steps per optimizer at full batch size, to measure speed and peak memory. It prints the time each later phase will take.
-3. **Learning-rate sweep**: 4 Adam rates, then 4 Muon rates. The rate with the lowest final answer loss wins (decided before looking at rare-group accuracy).
-4. **Main runs**: all-Adam vs all-Muon, 3 seeds.
+3. **Learning-rate sweep**: 3 Adam rates, then 3 Muon rates, starting from the best rate of the first run and going down. The rate with the lowest final answer loss wins (decided before looking at rare-group accuracy).
+4. **Main runs**: all-Adam vs all-Muon, 3 seeds, 10,000 steps.
 5. **Ablation**: Muon only on VO + FFN, and only on QK, 3 seeds. Runs only if one run takes at most `ABLATION_MAX_MIN` minutes.
-6. Results table and figures, then the **collect cell** with two download links: results, and checkpoints (for the spectral analysis).
+6. **Long runs**: all-Adam vs all-Muon, 3 seeds, 30,000 steps (`RUN_LONG`).
+7. Results tables and figures, then the **collect cell** with two download links: results, and checkpoints (for the spectral analysis).
+
+The whole notebook fits in one **Save Version** (about 2 hours on T4 x2; the smoke test prints the estimate).
 
 Finished runs are skipped if you re-run a cell, so a crash costs only the run in progress.
 """),
@@ -77,8 +80,11 @@ code(r"""
 OUT = "/kaggle/working/outputs"
 M, SIZE, STEPS, BATCH = 12, "small", 10000, 64
 SEEDS = [0, 1, 2]
-ADAM_LRS = [1e-3, 2e-3, 5e-3, 1e-2]
-MUON_LRS = [0.005, 0.01, 0.02, 0.05]
+# First run (2026-11-28) tried Adam 1e-3..1e-2 and Muon 0.005..0.05: the best of each was the
+# smallest rate and higher rates were worse, so this grid starts there and goes down.
+ADAM_LRS = [1e-3, 5e-4, 2e-4]
+MUON_LRS = [0.005, 0.002, 0.001]
+RUN_LONG, LONG_STEPS = True, 30000   # longer all-Adam vs all-Muon runs: does Muon saturate the rare group first?
 ABLATION_MAX_MIN = 20          # run the ablation only if one run takes <= this many minutes
 REPORT_STEPS = [2000, 5000, STEPS]   # the paper's checkpoints (Tables 3-5)
 COMMON = dict(m=M, size=SIZE, steps=STEPS, batch=BATCH, eval_every=500,
@@ -161,11 +167,16 @@ slowest = max(per_run_min.values())
 plan = {"sweep": len(ADAM_LRS) + len(MUON_LRS), "main": 2 * len(SEEDS) - 2, "ablation": 2 * len(SEEDS)}
 RUN_ABLATION = slowest <= ABLATION_MAX_MIN
 print(f"\nPlan on {N_GPU} GPU(s):")
+total = 0
 for k, n in plan.items():
     if k == "ablation" and not RUN_ABLATION:
         print(f"  {k:9s} SKIPPED: one run takes {slowest:.1f} min > ABLATION_MAX_MIN = {ABLATION_MAX_MIN}")
         continue
-    print(f"  {k:9s} {n:2d} runs  ~{n * slowest / N_GPU:.0f} min")
+    print(f"  {k:9s} {n:2d} runs  ~{n * slowest / N_GPU:.0f} min"); total += n * slowest / N_GPU
+if RUN_LONG:
+    n, t = 2 * len(SEEDS), slowest * LONG_STEPS / STEPS
+    print(f"  {'long':9s} {n:2d} runs  ~{n * t / N_GPU:.0f} min  ({LONG_STEPS} steps each)"); total += n * t / N_GPU
+print(f"  total     ~{total / 60:.1f} h")
 """),
 
 code(r"""
@@ -182,8 +193,8 @@ run_all([job("muon", BEST_ADAM, lr, 0) for lr in MUON_LRS])
 muon_res = {lr: summary(run_name("muon", BEST_ADAM, lr, 0))["final"]["loss"] for lr in MUON_LRS}
 BEST_MUON = min(muon_res, key=muon_res.get)
 print("final answer loss:", {f"{k:g}": round(v, 4) for k, v in muon_res.items()}, "-> best Muon lr", BEST_MUON)
-if BEST_ADAM in (ADAM_LRS[0], ADAM_LRS[-1]) or BEST_MUON in (MUON_LRS[0], MUON_LRS[-1]):
-    print("NOTE: a best rate sits at the edge of its grid; consider extending the grid.")
+if BEST_ADAM == min(ADAM_LRS) or BEST_MUON == min(MUON_LRS):
+    print("NOTE: a best rate is the smallest one tried; the optimum may be lower still -- extend the grid down.")
 json.dump({"adam": {str(k): v for k, v in adam_res.items()}, "muon": {str(k): v for k, v in muon_res.items()},
            "best_adam": BEST_ADAM, "best_muon": BEST_MUON}, open(f"{LOGS}/lr_sweep.json", "w"), indent=1)
 """),
@@ -203,6 +214,20 @@ if RUN_ABLATION:
     run_all(ABL["muon-vo+ffn"] + ABL["muon-qk"])
 else:
     print("ablation skipped (see the smoke-test plan); set RUN_ABLATION = True to force it")
+"""),
+
+code(r"""
+# 7b. Longer runs: all-Adam vs all-Muon for LONG_STEPS steps, same rates and seeds.
+# In the 10k-step runs the rare group was still climbing, mostly during the final learning-rate
+# decay. These runs show whether Muon saturates it first, as in the paper (0.976 vs 0.264).
+LONG = {"adam": [job("adam", BEST_ADAM, 0.0, s, steps=LONG_STEPS, eval_every=1000,
+                     ckpt_steps=f"10000,{LONG_STEPS}") for s in SEEDS],
+        "muon": [job("muon", BEST_ADAM, BEST_MUON, s, steps=LONG_STEPS, eval_every=1000,
+                     ckpt_steps=f"10000,{LONG_STEPS}") for s in SEEDS]}
+if RUN_LONG:
+    run_all(LONG["adam"] + LONG["muon"])
+else:
+    print("long runs skipped (RUN_LONG = False)")
 """),
 
 code(r"""
@@ -271,6 +296,38 @@ ax.set_xlabel("training step"); ax.set_ylabel(f"first-token accuracy, group {M}"
 ax.set_ylim(0, 1.02); ax.grid(alpha=0.3); ax.legend()
 ax.set_title("Rarest group during training")
 fig.tight_layout(); fig.savefig(f"{LOGS}/rarest_over_steps.png", dpi=150); plt.show()
+
+# Long runs: the same table, figure and decision rule at LONG_STEPS.
+if RUN_LONG:
+    LONG_REPORT = sorted({LONG_STEPS // 3, 2 * LONG_STEPS // 3, LONG_STEPS})
+    print(f"\nLong runs ({LONG_STEPS} steps): rarest-group first-token accuracy, mean ± std over seeds")
+    print(f"{'config':14s}" + "".join(f"{'step ' + str(s):>18s}" for s in LONG_REPORT))
+    long_table, long_rows = {}, []
+    fig, ax = plt.subplots(figsize=(7, 4))
+    for cname, jobs in LONG.items():
+        logs = [curve(j["name"]) for j in jobs if summary(j["name"])]
+        if not logs:
+            continue
+        long_table[cname] = {s: [next(r for r in lg if r["step"] >= s)["groups"][str(M)]["fta"] for lg in logs]
+                             for s in LONG_REPORT}
+        print(f"{cname:14s}" + "".join(
+            f"{st.mean(v):>11.3f} ± {(st.stdev(v) if len(v) > 1 else 0):.3f}" for v in long_table[cname].values()))
+        finals = [lg[-1]["groups"] for lg in logs]
+        print(f"{'':14s}final FTA by group 0..{M}: " +
+              " ".join(f"{st.mean(f[str(g)]['fta'] for f in finals):.2f}" for g in range(M + 1)))
+        for s, v in long_table[cname].items():
+            long_rows.append({"config": cname, "step": s, "rarest_fta_mean": st.mean(v),
+                              "rarest_fta_std": st.stdev(v) if len(v) > 1 else 0.0, "values": v})
+        steps = [r["step"] for r in logs[0]]
+        ax.plot(steps, [st.mean(lg[i]["groups"][str(M)]["fta"] for lg in logs) for i in range(len(steps))], label=cname)
+    json.dump(long_rows, open(f"{LOGS}/rarest_group_fta_long.json", "w"), indent=1)
+    if "muon" in long_table and "adam" in long_table:
+        print(f"Muon > Adam on the rarest group at step {LONG_STEPS} for every seed pair: "
+              f"{beats(long_table['muon'][LONG_STEPS], long_table['adam'][LONG_STEPS])}")
+    ax.set_xlabel("training step"); ax.set_ylabel(f"first-token accuracy, group {M}")
+    ax.set_ylim(0, 1.02); ax.grid(alpha=0.3); ax.legend()
+    ax.set_title(f"Rarest group, {LONG_STEPS}-step runs")
+    fig.tight_layout(); fig.savefig(f"{LOGS}/rarest_over_steps_long.png", dpi=150); plt.show()
 """),
 
 code(r"""
@@ -296,7 +353,8 @@ is_ckpt = lambda p: p.endswith(".pt")
 make_zip(f"bioqa-results-{stamp}.zip", lambda p: not is_ckpt(p))
 # Checkpoints of the main and ablation runs only; the sweep's other rates are not needed.
 # Falls back to every checkpoint if the cells defining MAIN / ABL did not run.
-keep = {j["name"] for d in (globals().get("MAIN", {}), globals().get("ABL", {})) for js in d.values() for j in js}
+keep = {j["name"] for d in (globals().get("MAIN", {}), globals().get("ABL", {}), globals().get("LONG", {}))
+        for js in d.values() for j in js}
 in_keep = lambda p: not keep or os.path.basename(os.path.dirname(p)) in keep
 make_zip(f"bioqa-checkpoints-{stamp}.zip", lambda p: is_ckpt(p) and in_keep(p))
 """),
