@@ -36,7 +36,7 @@ ROWS = [  # (setting, paper, ours)
     ("Adam", "betas (0.8, 0.95), no weight decay", "same"),
     ("Muon", "momentum 0.95, no Nesterov, no weight decay", "same; 5 Newton-Schulz steps in fp32"),
     ("Metric", "first-token accuracy per group", "same; exact match also logged"),
-    ("Seeds", NR, "3"),
+    ("Seeds", NR + " for this task (10 for the spectral analysis, Fig. 2)", "3"),
 ]
 HEADER = ("Setting", "Paper (Wang et al., 2026)", "Ours")
 CAPTION = (

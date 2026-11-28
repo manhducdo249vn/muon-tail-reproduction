@@ -17,6 +17,6 @@
 | Adam | betas (0.8, 0.95), no weight decay | same |
 | Muon | momentum 0.95, no Nesterov, no weight decay | same; 5 Newton-Schulz steps in fp32 |
 | Metric | first-token accuracy per group | same; exact match also logged |
-| Seeds | not reported | 3 |
+| Seeds | not reported for this task (10 for the spectral analysis, Fig. 2) | 3 |
 
 Setup of the biography-QA experiment in Wang et al. (2026) and in our reproduction. "Same" means we followed the paper; "not reported" means we did not find the value in the paper. Our data has 8 times fewer people and is less skewed (4,096 : 1 instead of 32,768 : 1), and our model is about 35 times smaller. Because the paper does not report its batch size, we do not know how many times its model had seen each rare person by step 10,000, so accuracies at the same step are not directly comparable; the ranking of the configurations is.
