@@ -19,3 +19,13 @@ Run 2 is the one to report. Rarest group (12) first-token accuracy, mean of 3 se
 
 Figures for the learning-rate choice: `figures/lr_sweep_adam.png`, `figures/lr_sweep_muon.png`
 (`python figures/make_lr_figures.py`).
+
+## Spectral analysis (`2026-11-29-spectral`)
+
+`python spectral.py ~/Downloads/runs-2 results/2026-11-29-spectral` computes the paper's four statistics
+(normalised SVD entropy, effective rank, top-10 energy, Q75/Q25) for every hidden matrix of every run-2
+checkpoint, on W and on W − W0 (W0 rebuilt from the seed, checked on all 18 runs).
+`python figures/make_spectral_figures.py` turns them into `figures/spectral_table.*` and
+`figures/spectral_over_training.*`. Both predictions written in `spectral.py` before computing held in
+every seed: Muon-trained VO and FFN matrices have more even spectra than Adam-trained ones, and the
+effect follows the optimizer of each matrix.
