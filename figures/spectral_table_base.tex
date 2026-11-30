@@ -1,0 +1,27 @@
+% needs \usepackage{booktabs}
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Component & Configuration & Entropy $\uparrow$ & Effective rank $\uparrow$ & Top-10 energy $\downarrow$ & Q75/Q25 $\downarrow$ \\
+\midrule
+VO & Muon on VO + FFN only & \textbf{0.917 $\pm$ 0.000} & \textbf{234.0 $\pm$ 0.1} & \textbf{0.093 $\pm$ 0.000} & \textbf{10.36 $\pm$ 0.01} \\
+ & Muon & 0.915 $\pm$ 0.000 & 231.9 $\pm$ 0.2 & 0.095 $\pm$ 0.000 & 10.66 $\pm$ 0.04 \\
+ & Adam & 0.826 $\pm$ 0.003 & 137.2 $\pm$ 2.5 & 0.205 $\pm$ 0.004 & 26.27 $\pm$ 0.39 \\
+ & Muon on QK only & 0.807 $\pm$ 0.003 & 122.2 $\pm$ 2.0 & 0.238 $\pm$ 0.003 & 26.86 $\pm$ 0.19 \\
+\midrule
+FFN & Muon on VO + FFN only & \textbf{0.973 $\pm$ 0.000} & \textbf{327.9 $\pm$ 0.2} & \textbf{0.063 $\pm$ 0.000} & \textbf{2.62 $\pm$ 0.00} \\
+ & Muon & 0.973 $\pm$ 0.000 & 327.5 $\pm$ 0.2 & 0.063 $\pm$ 0.000 & 2.64 $\pm$ 0.01 \\
+ & Adam & 0.896 $\pm$ 0.001 & 213.8 $\pm$ 0.5 & 0.164 $\pm$ 0.002 & 4.17 $\pm$ 0.03 \\
+ & Muon on QK only & 0.894 $\pm$ 0.001 & 212.0 $\pm$ 0.8 & 0.168 $\pm$ 0.001 & 4.19 $\pm$ 0.02 \\
+\midrule
+QK & Muon on VO + FFN only & 0.778 $\pm$ 0.003 & 102.6 $\pm$ 1.9 & 0.363 $\pm$ 0.007 & 14.97 $\pm$ 0.18 \\
+ & Muon & \textbf{0.912 $\pm$ 0.000} & \textbf{227.3 $\pm$ 0.1} & \textbf{0.103 $\pm$ 0.000} & \textbf{10.69 $\pm$ 0.05} \\
+ & Adam & 0.770 $\pm$ 0.003 & 99.0 $\pm$ 1.7 & 0.350 $\pm$ 0.008 & 14.57 $\pm$ 0.16 \\
+ & Muon on QK only & 0.909 $\pm$ 0.000 & 222.9 $\pm$ 0.4 & 0.105 $\pm$ 0.000 & 11.43 $\pm$ 0.11 \\
+\bottomrule
+\end{tabular}
+\caption{Spectral statistics of the trained weight matrices at step 10,000 (base model), averaged over the layers and over the two matrices of each component (VO: $W_V$ and $W_O$; FFN: $W_\mathrm{in}$ and $W_\mathrm{out}$; QK: $W_Q$ and $W_K$); mean $\pm$ standard deviation over 3 seeds. Higher entropy and effective rank, and lower top-10 energy and Q75/Q25, mean a more even (isotropic) spectrum; the best value in each column of each block is in bold. Every matrix trained by Muon has a more even spectrum than the same matrix trained by Adam, in every seed, and the effect follows the optimizer of each matrix: with Muon on QK only, VO and FFN look like Adam; with Muon on VO + FFN only, QK looks like Adam. The same holds for the learned part $W - W_0$. Only the change in VO and FFN comes with better recall of rare facts.}
+\label{tab:spectral-base}
+\end{table}

@@ -1,0 +1,2 @@
+[adam_base_a0.0005_s0_300steps] cuda | 10.62M non-emb params | 172,032 training rows/epoch | Muon on: nothing
+[adam_base_a0.0005_s0_300steps] step    300 ep  0 | train 1.2387 | answer loss 2.3105 | FTA all 0.053  group10 0.048  group12 (rarest) 0.027 | max logit 7.2 | 15s

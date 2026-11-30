@@ -10,7 +10,7 @@ with q_i = s_i^2 / sum_j s_j^2 over the singular values s_i:
   q75_q25   ratio of the 75th to the 25th percentile of s_i^2
 on the weights W (the paper's measure) and on the learned part dW = W - W0. W0 is rebuilt from
 the run's seed exactly as train() builds it; the <pad> embedding, which never gets a gradient,
-checks that the rebuild matches.
+checks that the rebuild matches (to one fp16 rounding step).
 
 Predictions written before computing:
   1. VO and FFN at step 10,000: Muon has higher entropy and erank, lower top10 and q75_q25, in all seeds.
@@ -61,7 +61,8 @@ def main(runs_dir, out_dir):
         W0 = init_weights(ck["model_config"], seed)
         if run not in checked:         # <pad> row never changes: the rebuilt init must match it
             pad_now, pad_init = W["tok_emb.weight"][0], W0["tok_emb.weight"][0].half().float()
-            assert torch.equal(pad_now, pad_init), f"W0 rebuild does not match {run}"
+            # Exact on our runs; a different CPU can round one value to the neighbouring fp16 number.
+            assert torch.allclose(pad_now, pad_init, rtol=1e-3, atol=1e-6), f"W0 rebuild does not match {run}"
             checked.add(run)
         for name in W:
             for comp, suffixes in COMPONENTS.items():

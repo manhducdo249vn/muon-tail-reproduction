@@ -1,0 +1,2 @@
+[muon_base_a0.0005_m0.02_s0_300steps] cuda | 10.62M non-emb params | 172,032 training rows/epoch | Muon on: ['ffn', 'qk', 'vo']
+[muon_base_a0.0005_m0.02_s0_300steps] step    300 ep  0 | train 1.1449 | answer loss 2.2945 | FTA all 0.065  group10 0.054  group12 (rarest) 0.029 | max logit 6.9 | 24s

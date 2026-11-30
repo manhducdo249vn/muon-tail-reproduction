@@ -1,0 +1,212 @@
+{
+ "name": "muon_base_a0.0005_m0.02_s0_300steps",
+ "final": {
+  "step": 300,
+  "epoch": 0,
+  "train_loss": 1.1449396141179904,
+  "elapsed_s": 24.5,
+  "loss": 2.294500556257036,
+  "fta": 0.0648600235581398,
+  "em": 0.0438639335334301,
+  "groups": {
+   "0": {
+    "fta": 1.0,
+    "em": 1.0,
+    "n_people": 1
+   },
+   "1": {
+    "fta": 1.0,
+    "em": 1.0,
+    "n_people": 1
+   },
+   "2": {
+    "fta": 1.0,
+    "em": 1.0,
+    "n_people": 2
+   },
+   "3": {
+    "fta": 1.0,
+    "em": 1.0,
+    "n_people": 4
+   },
+   "4": {
+    "fta": 1.0,
+    "em": 1.0,
+    "n_people": 8
+   },
+   "5": {
+    "fta": 0.9479166865348816,
+    "em": 0.9479166865348816,
+    "n_people": 16
+   },
+   "6": {
+    "fta": 0.7916666865348816,
+    "em": 0.75,
+    "n_people": 32
+   },
+   "7": {
+    "fta": 0.4479166567325592,
+    "em": 0.3854166567325592,
+    "n_people": 64
+   },
+   "8": {
+    "fta": 0.2005208283662796,
+    "em": 0.1484375,
+    "n_people": 128
+   },
+   "9": {
+    "fta": 0.1041666641831398,
+    "em": 0.0657552108168602,
+    "n_people": 256
+   },
+   "10": {
+    "fta": 0.0537109375,
+    "em": 0.0325520820915699,
+    "n_people": 512
+   },
+   "11": {
+    "fta": 0.0408528633415699,
+    "em": 0.02067057229578495,
+    "n_people": 1024
+   },
+   "12": {
+    "fta": 0.02872721292078495,
+    "em": 0.012776692397892475,
+    "n_people": 2048
+   }
+  },
+  "max_logit": [
+   6.8561506271362305,
+   6.2147932052612305,
+   6.211643218994141,
+   6.446681499481201,
+   6.446862697601318,
+   6.62957763671875
+  ],
+  "max_logit_per_head": [
+   [
+    6.686209678649902,
+    6.146824836730957,
+    6.7024970054626465,
+    6.3163933753967285,
+    5.644729137420654,
+    6.8561506271362305
+   ],
+   [
+    5.653681755065918,
+    5.42032527923584,
+    5.623663902282715,
+    6.2070488929748535,
+    6.2147932052612305,
+    5.106526851654053
+   ],
+   [
+    5.709843635559082,
+    5.38136625289917,
+    6.211643218994141,
+    5.1927056312561035,
+    5.7266526222229,
+    5.244228839874268
+   ],
+   [
+    6.446681499481201,
+    5.998775959014893,
+    5.809695720672607,
+    6.011924743652344,
+    5.547741413116455,
+    6.083427429199219
+   ],
+   [
+    5.952783584594727,
+    5.824306488037109,
+    6.35718297958374,
+    6.220068454742432,
+    6.446862697601318,
+    5.501269340515137
+   ],
+   [
+    6.211033344268799,
+    5.997391700744629,
+    4.906030178070068,
+    6.62957763671875,
+    6.412808895111084,
+    6.608990669250488
+   ]
+  ]
+ },
+ "seconds": 24.5,
+ "config": {
+  "name": "muon_base_a0.0005_m0.02_s0_300steps",
+  "opt": "muon",
+  "muon_on": "qk,vo,ffn",
+  "lr_adam": 0.0005,
+  "lr_muon": 0.02,
+  "steps": 300,
+  "batch": 64,
+  "warmup": 200,
+  "decay_frac": 0.2,
+  "size": "base",
+  "m": 12,
+  "data_seed": 0,
+  "seed": 0,
+  "eval_every": 300,
+  "ckpt_steps": "",
+  "out": "/kaggle/working/outputs_base/runs",
+  "amp": false,
+  "device": "",
+  "extra": {}
+ },
+ "model": {
+  "vocab": 2555,
+  "seq_len": 18,
+  "d": 384,
+  "n_layer": 6,
+  "n_head": 6,
+  "qk_norm": true
+ },
+ "device": "cuda",
+ "non_embedding_params": 10622592,
+ "total_params": 12591744,
+ "n_qa_unique": 24576,
+ "n_train_rows": 172032,
+ "vocab": 2555,
+ "muon_params": [
+  "blocks.0.attn.k.weight",
+  "blocks.0.attn.o.weight",
+  "blocks.0.attn.q.weight",
+  "blocks.0.attn.v.weight",
+  "blocks.0.mlp.fc_in.weight",
+  "blocks.0.mlp.fc_out.weight",
+  "blocks.1.attn.k.weight",
+  "blocks.1.attn.o.weight",
+  "blocks.1.attn.q.weight",
+  "blocks.1.attn.v.weight",
+  "blocks.1.mlp.fc_in.weight",
+  "blocks.1.mlp.fc_out.weight",
+  "blocks.2.attn.k.weight",
+  "blocks.2.attn.o.weight",
+  "blocks.2.attn.q.weight",
+  "blocks.2.attn.v.weight",
+  "blocks.2.mlp.fc_in.weight",
+  "blocks.2.mlp.fc_out.weight",
+  "blocks.3.attn.k.weight",
+  "blocks.3.attn.o.weight",
+  "blocks.3.attn.q.weight",
+  "blocks.3.attn.v.weight",
+  "blocks.3.mlp.fc_in.weight",
+  "blocks.3.mlp.fc_out.weight",
+  "blocks.4.attn.k.weight",
+  "blocks.4.attn.o.weight",
+  "blocks.4.attn.q.weight",
+  "blocks.4.attn.v.weight",
+  "blocks.4.mlp.fc_in.weight",
+  "blocks.4.mlp.fc_out.weight",
+  "blocks.5.attn.k.weight",
+  "blocks.5.attn.o.weight",
+  "blocks.5.attn.q.weight",
+  "blocks.5.attn.v.weight",
+  "blocks.5.mlp.fc_in.weight",
+  "blocks.5.mlp.fc_out.weight"
+ ],
+ "peak_mem_gib": 0.681
+}

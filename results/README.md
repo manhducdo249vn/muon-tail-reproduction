@@ -29,3 +29,11 @@ checkpoint, on W and on W − W0 (W0 rebuilt from the seed, checked on all 18 ru
 `figures/spectral_over_training.*`. Both predictions written in `spectral.py` before computing held in
 every seed: Muon-trained VO and FFN matrices have more even spectra than Adam-trained ones, and the
 effect follows the optimizer of each matrix.
+
+## Base model (`2026-11-29-base`, `2026-11-30-spectral-base`)
+
+`2026-11-29-base` is Amuujin's base-model run (6 layers, width 384; Adam 5e-4 and Muon 0.002 reused from
+the small model; 10k steps, 3 seeds), from the shared Drive folder. Rarest-group FTA at 10k steps:
+Muon on VO + FFN 0.865, Muon 0.835, Adam 0.704, Muon on QK 0.649. `2026-11-30-spectral-base` is
+`spectral.py` on its checkpoints; table in `figures/spectral_table_base.*`. One seed's rebuilt init differs
+from the checkpoint in one value by one fp16 rounding step (a different CPU), so the check allows that.

@@ -1,0 +1,11 @@
+{
+ "rate_source": "small model, extended seed-0 sweep",
+ "adam": {
+  "0.0005": 0.41918931073612636
+ },
+ "muon": {
+  "0.002": 0.2116781688398785
+ },
+ "best_adam": 0.0005,
+ "best_muon": 0.002
+}
