@@ -1,0 +1,6 @@
+# training and evaluation (muontail.py, spectral.py, ask.py)
+torch>=2.1
+numpy
+# figures and the one-layer simulation checks
+matplotlib
+pillow

@@ -22,7 +22,7 @@ Figures for the learning-rate choice: `figures/lr_sweep_adam.png`, `figures/lr_s
 
 ## Spectral analysis (`2026-11-29-spectral`)
 
-`python spectral.py ~/Downloads/runs-2 results/2026-11-29-spectral` computes the paper's four statistics
+`python spectral.py RUNS_DIR results/2026-11-29-spectral` computes the paper's four statistics
 (normalised SVD entropy, effective rank, top-10 energy, Q75/Q25) for every hidden matrix of every run-2
 checkpoint, on W and on W − W0 (W0 rebuilt from the seed, checked on all 18 runs).
 `python figures/make_spectral_figures.py` turns them into `figures/spectral_table.*` and

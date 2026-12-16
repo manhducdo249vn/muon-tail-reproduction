@@ -1,6 +1,6 @@
 """Spectral analysis of trained weights (Wang et al., Section 4.2, Figure 2), on our checkpoints.
 
-    python spectral.py ~/Downloads/runs-2 results/2026-11-29-spectral
+    python spectral.py RUNS_DIR results/2026-11-29-spectral
 
 For every checkpoint and every hidden matrix (Q, K, V, O, W_in, W_out in each layer) it computes,
 with q_i = s_i^2 / sum_j s_j^2 over the singular values s_i:

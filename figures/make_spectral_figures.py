@@ -1,6 +1,6 @@
 """Spectral-analysis table and figure for the report.
 
-    python spectral.py ~/Downloads/runs-2 results/2026-11-29-spectral   # once, to compute the rows
+    python spectral.py RUNS_DIR results/2026-11-29-spectral   # once, to compute the rows
     python figures/make_spectral_figures.py
 
 Writes figures/spectral_table.{png,pdf,md,tex} (+ caption) and figures/spectral_over_training.{png,pdf}.

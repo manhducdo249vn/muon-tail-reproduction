@@ -1,6 +1,6 @@
 """Export two checkpoints and the biography data for the in-browser QA demo.
 
-    python qa-demo/export.py ~/Downloads/runs-2
+    python qa-demo/export.py RUNS_DIR
 
 Writes, next to this file:
   data.js           people, vocabulary, question templates, per-group accuracy of both models
