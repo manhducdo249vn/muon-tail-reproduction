@@ -17,7 +17,7 @@ Wang et al. report that Muon learns rare ("tail-end") facts far better than Adam
 
 ## Method
 
-**One-layer associative memory.** Following §5 of the paper, a question vector $E_k$ is mapped to answer probabilities $f_W(E_k) = \mathrm{softmax}(\tilde E^\top W E_k)$, and each fact's loss is weighted by its frequency. Adam rescales each coordinate of the update, $D = \hat m / (\sqrt{\hat v} + \epsilon)$; Muon replaces the accumulated gradient $B = U\Sigma V^\top$ by $UV^\top$, setting every singular value to 1. If each fact had its own coordinate, both would push every fact equally. When facts share coordinates (rotated embeddings), only Muon does, because $\mathrm{polar}(QGR) = Q\,\mathrm{polar}(G)\,R$ while $\mathrm{sign}(QGR) \neq Q\,\mathrm{sign}(G)\,R$.
+**One-layer associative memory.** Following §5 of the paper, a question vector $`E_k`$ is mapped to answer probabilities $`f_W(E_k) = \mathrm{softmax}(\tilde E^\top W E_k)`$, and each fact's loss is weighted by its frequency. Adam rescales each coordinate of the update, $`D = \hat m / (\sqrt{\hat v} + \epsilon)`$; Muon replaces the accumulated gradient $`B = U\Sigma V^\top`$ by $`UV^\top`$, setting every singular value to 1. If each fact had its own coordinate, both would push every fact equally. When facts share coordinates (rotated embeddings), only Muon does, because $`\mathrm{polar}(QGR) = Q\;\mathrm{polar}(G)\;R`$ while $`\mathrm{sign}(QGR) \neq Q\;\mathrm{sign}(G)\;R`$.
 
 ![One update in the one-layer simulator](assets/one_step.png)
 

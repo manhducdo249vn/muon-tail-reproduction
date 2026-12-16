@@ -105,7 +105,7 @@ fig.subplots_adjust(wspace=0.06, hspace=0.12)
 save(fig, "one_step.png")
 
 # 4. largest recall gap in the four simulator steps (readouts of muon-demo at default settings)
-steps = ["Step 1\non the axes", "Step 2\nrotated", "Step 3\nfrequent facts scattered", "Step 4\nMuon: 5-step Newton–Schulz"]
+steps = ["Step 1\non the axes", "Step 2\nrotated", "Step 3\nfrequent facts\nscattered", "Step 4\nMuon with 5-step\nNewton–Schulz"]
 gap = {"Gradient descent": ([0.87] * 4, GD), "Adam": ([0.00, 0.21, 0.79, 0.79], ADAM), "Muon": ([0.02, 0.02, 0.02, 0.25], MUON)}
 fig, ax = plt.subplots(figsize=(10, 3.6))
 for j, (label, (vals, color)) in enumerate(gap.items()):
@@ -118,7 +118,7 @@ ax.set_ylabel("largest recall gap\n(best − worst fact)")
 ax.set_ylim(0, 1.0)
 ax.grid(axis="y", color=GRID)
 ax.set_axisbelow(True)
-ax.legend(loc="upper left", frameon=False, ncol=3)
+ax.legend(loc="upper center", frameon=False, ncol=3, bbox_to_anchor=(0.5, 1.14))
 save(fig, "simulator_gap.png")
 
 # 5. beyond the paper: effective rank (small and base) and the 30,000-step schedule
